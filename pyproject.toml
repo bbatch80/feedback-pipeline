@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "feedback-pipeline"
+version = "0.1.0"
+description = "AI-powered customer feedback analysis pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.60.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+enrich = "feedback_pipeline.pipeline:main"
+query = "feedback_pipeline.query_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/feedback_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
